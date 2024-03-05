@@ -9,7 +9,6 @@ const URI = `postgres://${USER}:${PASSWORD}@${config.dbHost}:${config.dbPort}/${
 // This part represents a successful connection to the BD
 const sequelize = new Sequelize(URI, {
   dialect: "postgres",
-  // logging: true,
   logging: process.env.NODE_ENV === "dev" ? console.log : false,
 });
 setupModels(sequelize);
