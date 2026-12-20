@@ -22,7 +22,9 @@ class ordersService {
   }
 
   async findOrder(id) {
-    return find(this.models, id, true);
+    return find(this.models, id, {
+      include: [{ association: "customer", include: ["user"] }, "items"],
+    });
   }
 
   async findByUser() {
