@@ -1,24 +1,20 @@
 "use strict";
 
-const { ORDER_TABLE } = require("../models/orderModels");
-const { CUSTOMER_TABLE } = require("../models/customerModel");
-const { Sequelize, DataTypes } = require("sequelize");
+const { DataTypes } = require("sequelize");
 
 module.exports = {
   async up(queryInterface) {
-    await queryInterface.addColumn(ORDER_TABLE, "customer_id", {
+    // Not unique: a customer can place many orders.
+    await queryInterface.addColumn("orders", "customer_id", {
       allowNull: false,
       type: DataTypes.UUID,
-      defaultValue: Sequelize.UUIDV4,
-      unique: true,
-      references: {
-        model: CUSTOMER_TABLE,
-        key: "id",
-      },
+      references: { model: "customers", key: "id" },
       onUpdate: "CASCADE",
-      onDelete: "SET NULL",
+      onDelete: "CASCADE",
     });
   },
 
-  async down() {},
+  async down(queryInterface) {
+    await queryInterface.removeColumn("orders", "customer_id");
+  },
 };
