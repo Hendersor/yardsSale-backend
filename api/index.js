@@ -2,7 +2,9 @@ const Express = require("express");
 const { routerApi } = require("./routes/index.js");
 const {
   errorHandler,
+  sequelizeErrorHandler,
   boomErrorHandler,
+  notFoundHandler,
 } = require("./middlewares/errorHandler.js");
 const { checkApiKey } = require("./middlewares/authHandler.js");
 
@@ -16,6 +18,8 @@ app.get("/api", (req, res) => {
 
 require("./utils/auth/index.js");
 routerApi(app);
+app.use(notFoundHandler);
+app.use(sequelizeErrorHandler);
 app.use(boomErrorHandler);
 app.use(errorHandler);
 
