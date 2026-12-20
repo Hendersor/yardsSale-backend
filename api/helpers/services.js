@@ -5,13 +5,7 @@ async function add(model, data) {
   return recordToCreate;
 }
 
-async function find(model, id, include) {
-  const options =
-    include === undefined
-      ? {}
-      : {
-          include: [{ association: "customer", include: ["user"] }, "items"],
-        };
+async function find(model, id, options = {}) {
   const recordToFind = await model.findByPk(id, options);
 
   if (!recordToFind) {
@@ -21,28 +15,18 @@ async function find(model, id, include) {
 }
 
 async function findEmail(model, email) {
-  console.log(model);
   const recordToFind = await model.findOne({ where: { email } });
   return recordToFind;
 }
 
 async function update(model, id, body) {
-  const recordToUpdate = await model.findByPk(id);
-  if (recordToUpdate === -1) {
-    throw boom.notFound("Not found");
-  }
-  const rta = await recordToUpdate.update(body);
-  return rta;
+  const recordToUpdate = await find(model, id);
+  return recordToUpdate.update(body);
 }
 
 async function delet(model, id) {
   if (id) {
-    console.log(model, id);
-    const recordToDelete = await model.findByPk(id);
-    console.log(recordToDelete);
-    if (!recordToDelete) {
-      throw boom.notFound("Not found");
-    }
+    const recordToDelete = await find(model, id);
     await recordToDelete.destroy();
     return { message: "deleted", id: id };
   } else {
