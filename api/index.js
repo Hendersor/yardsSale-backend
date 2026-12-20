@@ -4,7 +4,6 @@ const {
   errorHandler,
   boomErrorHandler,
 } = require("./middlewares/errorHandler.js");
-const { checkApiKey } = require("./middlewares/authHandler.js");
 
 const app = Express();
 const port = process.env.PORT;

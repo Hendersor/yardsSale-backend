@@ -1,32 +1,29 @@
 const boom = require("@hapi/boom");
+const passport = require("passport");
 
-function checkApiKey(req, res, next) {
-  const apiKey = req.headers["api"];
-  if (apiKey === "123") {
-    next();
-  } else {
-    next(boom.unauthorized());
-  }
-}
-
-function checkAdminRole(req, res, next) {
-  const user = req.user;
-  if (user.role === "admin") {
-    next();
-  } else {
-    next(boom.unauthorized());
-  }
-}
+const authenticate = passport.authenticate("jwt", { session: false });
 
 function checkRoles(...roles) {
   return (req, res, next) => {
-    const user = req.user;
-    if (roles.includes(user.role)) {
-      next();
-    } else {
-      next(boom.unauthorized());
+    if (roles.includes(req.user?.role)) {
+      return next();
     }
+    next(boom.forbidden("You do not have permission for this action"));
   };
 }
 
-module.exports = { checkApiKey };
+// Everyone can use the public methods; the rest need a token with one of the roles.
+function protect({ roles, publicMethods = [] }) {
+  const authorize = checkRoles(...roles);
+
+  return (req, res, next) => {
+    // Express answers HEAD with the GET route.
+    const method = req.method === "HEAD" ? "GET" : req.method;
+    if (publicMethods.includes(method)) {
+      return next();
+    }
+    authenticate(req, res, (error) => (error ? next(error) : authorize(req, res, next)));
+  };
+}
+
+module.exports = { protect };
