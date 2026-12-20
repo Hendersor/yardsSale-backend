@@ -1,4 +1,4 @@
-const { add, find, update, delet } = require("../helpers/services.js");
+const { find, update, delet } = require("../helpers/services.js");
 const { sequelize } = require("./../libs/sequelize.js");
 const bcrypt = require("bcrypt");
 
@@ -32,8 +32,13 @@ class CustomerService {
         password: hash,
       },
     };
-    const rta = await add(this.models, newData);
-    return rta;
+    // Both records are saved, or none.
+    const customer = await sequelize.transaction((transaction) =>
+      this.models.create(newData, { include: ["user"], transaction })
+    );
+    const { user, ...customerData } = customer.toJSON();
+    const { password, ...publicUser } = user;
+    return { ...customerData, user: publicUser };
   }
 }
 

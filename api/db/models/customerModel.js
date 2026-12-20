@@ -20,6 +20,10 @@ const CustomerModel = {
     type: DataTypes.STRING,
     field: "last_name",
   },
+  phone: {
+    allowNull: true,
+    type: DataTypes.STRING,
+  },
   createdAt: {
     allowNull: false,
     type: DataTypes.DATE,
@@ -31,7 +35,6 @@ const CustomerModel = {
     field: "user_id",
     allowNull: false,
     type: DataTypes.UUID,
-    defaultValue: Sequelize.UUIDV4,
     unique: true,
     references: {
       model: USER_TABLE,
