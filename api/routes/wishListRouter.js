@@ -1,10 +1,7 @@
 const express = require("express");
 const { wishService } = require("../services/wishService.js");
 const { schemaValidator } = require("../middlewares/schemaValidator.js");
-const {
-  createProductSchema,
-  getProductSchema,
-} = require("../schemas/productsSchema.js");
+const { createWishSchema, getWishSchema } = require("../schemas/wishSchema.js");
 const router = express.Router();
 const service = new wishService();
 
@@ -15,7 +12,7 @@ router.get("/", async (req, res) => {
 
 router.delete(
   "/:id",
-  schemaValidator(getProductSchema, "params"),
+  schemaValidator(getWishSchema, "params"),
   async (req, res, next) => {
     try {
       const { id } = req.params;
@@ -29,7 +26,7 @@ router.delete(
 
 router.post(
   "/",
-  schemaValidator(createProductSchema, "body"),
+  schemaValidator(createWishSchema, "body"),
   async (req, res) => {
     const body = req.body;
     const product = await service.addProduct(body);

@@ -14,7 +14,6 @@ const WishModel = {
     allowNull: false,
     type: DataTypes.STRING,
     validate: {
-      isAlphanumeric: true,
       notEmpty: true,
       len: [1, 255],
     },

@@ -3,9 +3,10 @@ const Joi = require("joi");
 const id = Joi.string().guid({ version: "uuidv4" });
 const title = Joi.string().trim().min(1).max(255);
 const category = Joi.string().trim().min(1).max(255);
-const description = Joi.string().trim().min(1).max(1000);
-const price = Joi.number();
-const image = Joi.string().uri();
+// The column is a VARCHAR(255): a longer text is rejected by the database.
+const description = Joi.string().trim().min(1).max(255);
+const price = Joi.number().min(0).max(99999999.99).precision(2);
+const image = Joi.string().uri().max(255);
 
 const createProductSchema = Joi.object({
   title: title.required(),

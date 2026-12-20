@@ -31,7 +31,7 @@ const ProductsModel = {
     type: DataTypes.STRING,
     validate: {
       notEmpty: true,
-      len: [1, 1000],
+      len: [1, 255],
     },
   },
   price: {
