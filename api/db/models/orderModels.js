@@ -24,14 +24,12 @@ const OrdersModel = {
     field: "customer_id",
     allowNull: false,
     type: DataTypes.UUID,
-    defaultValue: Sequelize.UUIDV4,
-    unique: true,
     references: {
       model: CUSTOMER_TABLE,
       key: "id",
     },
     onUpdate: "CASCADE",
-    onDelete: "SET NULL",
+    onDelete: "CASCADE",
   },
 };
 
