@@ -23,25 +23,23 @@ const OrderProductSchema = {
     field: "order_id",
     allowNull: false,
     type: DataTypes.UUID,
-    defaultValue: Sequelize.UUIDV4,
     references: {
       model: ORDER_TABLE,
       key: "id",
     },
     onUpdate: "CASCADE",
-    onDelete: "SET NULL",
+    onDelete: "CASCADE",
   },
   productId: {
     field: "product_id",
     allowNull: false,
     type: DataTypes.UUID,
-    defaultValue: Sequelize.UUIDV4,
     references: {
       model: PRODUCT_TABLE,
       key: "id",
     },
     onUpdate: "CASCADE",
-    onDelete: "SET NULL",
+    onDelete: "CASCADE",
   },
 };
 
