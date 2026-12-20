@@ -1,15 +1,12 @@
 const { Sequelize } = require("sequelize");
 const { config } = require("../config/config.js");
+const { databaseUrl } = require("../config/databaseUrl.js");
 const { setupModels } = require("../db/models/index.js");
 
-const USER = encodeURIComponent(config.dbUser);
-const PASSWORD = encodeURIComponent(config.dbPassword);
-const URI = `postgres://${USER}:${PASSWORD}@${config.dbHost}:${config.dbPort}/${config.dbName}`;
-
 // This part represents a successful connection to the BD
-const sequelize = new Sequelize(URI, {
+const sequelize = new Sequelize(databaseUrl, {
   dialect: "postgres",
-  logging: process.env.NODE_ENV === "dev" ? console.log : false,
+  logging: config.env === "dev" ? console.log : false,
 });
 setupModels(sequelize);
 
