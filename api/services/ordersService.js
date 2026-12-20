@@ -25,16 +25,18 @@ class ordersService {
     return find(this.models, id, true);
   }
 
-  async findByUser() {
+  async findByUser(userId) {
     const orders = await this.models.findAll({
       where: {
-        "$customer.user.id": userId,
+        "$customer.user.id$": userId,
       },
       include: [
         {
           association: "customer",
-          include: ["user"],
+          // Only needed by the filter: the user does not have to travel in the response.
+          include: [{ association: "user", attributes: [] }],
         },
+        "items",
       ],
     });
     return orders;
