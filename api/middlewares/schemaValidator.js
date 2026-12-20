@@ -3,10 +3,12 @@ const boom = require("@hapi/boom");
 function schemaValidator(schema, property) {
   return (req, res, next) => {
     const data = req[property];
-    const { error } = schema.validate(data, { abortEarly: false });
+    const { error, value } = schema.validate(data, { abortEarly: false });
     if (error) {
-      next(boom.badRequest(error));
+      return next(boom.badRequest(error));
     }
+    // Keep what Joi cleaned up (trim, type conversion) instead of the raw input.
+    req[property] = value;
     next();
   };
 }
