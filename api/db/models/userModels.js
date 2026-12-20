@@ -56,7 +56,15 @@ class User extends Model {
       tableName: USER_TABLE,
       modelName: "User",
       timestamps: false,
+      defaultScope: { attributes: { exclude: ["password"] } },
+      scopes: { withPassword: {} },
     };
+  }
+
+  // Safety net: the hash never reaches a response, even when it was loaded.
+  toJSON() {
+    const { password, ...publicData } = super.toJSON();
+    return publicData;
   }
 }
 

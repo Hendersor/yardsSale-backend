@@ -8,6 +8,8 @@ const {
 const { sequelize } = require("./../libs/sequelize.js");
 const bcrypt = require("bcrypt");
 
+const SALT_ROUNDS = 10;
+
 class userService {
   constructor() {
     this.models = sequelize.models.User;
@@ -22,18 +24,20 @@ class userService {
   }
 
   async findByEmail(email) {
-    return await findEmail(this.models, email);
+    return await findEmail(this.models.scope("withPassword"), email);
   }
 
   async createUser(data) {
-    const hash = await bcrypt.hash(data.password, 10);
-    const newUser = await add(this.models, { ...data, password: hash });
-    delete newUser.dataValues.password;
-    return newUser;
+    const password = await bcrypt.hash(data.password, SALT_ROUNDS);
+    return await add(this.models, { ...data, password });
   }
 
   async updateUser(id, body) {
-    return await update(this.models, id, body);
+    const changes = { ...body };
+    if (changes.password) {
+      changes.password = await bcrypt.hash(changes.password, SALT_ROUNDS);
+    }
+    return await update(this.models, id, changes);
   }
 
   async deleteUser(id) {
