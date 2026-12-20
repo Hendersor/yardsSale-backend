@@ -13,9 +13,11 @@ router.post(
       const user = req.user;
       const payload = {
         sub: user.id,
-        role: "customer",
+        role: user.role,
       };
-      const token = jwt.sign(payload, config.jwtSecret);
+      const token = jwt.sign(payload, config.jwtSecret, {
+        expiresIn: "1h",
+      });
       res.json({
         user,
         token,
