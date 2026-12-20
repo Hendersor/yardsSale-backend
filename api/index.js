@@ -1,4 +1,5 @@
 const Express = require("express");
+const { config } = require("./config/config.js");
 const { routerApi } = require("./routes/index.js");
 const {
   errorHandler,
@@ -7,7 +8,7 @@ const {
 const { checkApiKey } = require("./middlewares/authHandler.js");
 
 const app = Express();
-const port = process.env.PORT;
+const { port } = config;
 app.use(Express.json());
 
 app.get("/api", (req, res) => {
@@ -19,4 +20,6 @@ routerApi(app);
 app.use(boomErrorHandler);
 app.use(errorHandler);
 
-app.listen(port, () => {});
+app.listen(port, () => {
+  console.log(`Server listening on port ${port}`);
+});
