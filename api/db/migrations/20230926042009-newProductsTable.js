@@ -1,13 +1,9 @@
 "use strict";
 
-const { ProductsModel, PRODUCT_TABLE } = require("../models/productModels.js");
-
+// The products table is created in 20230925012200-createTables.
+// The file stays because databases that already ran it have its name recorded.
 module.exports = {
-  async up(queryInterface) {
-    await queryInterface.createTable(PRODUCT_TABLE, ProductsModel);
-  },
+  async up() {},
 
-  async down(queryInterface) {
-    await queryInterface.dropTable(PRODUCT_TABLE);
-  },
+  async down() {},
 };
